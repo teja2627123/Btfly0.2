@@ -3,7 +3,7 @@
 import React, { useState, useEffect } from "react";
 import Image from "next/image";
 import { Phone, MessageSquare, Check, ShieldAlert, CornerDownRight, HelpCircle } from "lucide-react";
-import { SERVICES, COMPANY_INFO } from "@/lib/data";
+import { SERVICES } from "@/lib/data";
 import AnimatedSection from "@/components/UI/AnimatedSection";
 
 export default function Services() {
@@ -51,7 +51,7 @@ export default function Services() {
         {/* Page Title */}
         <div className="text-center max-w-3xl mx-auto mb-16 space-y-4">
           <span className="text-xs font-bold text-brand-600 uppercase tracking-widest block">Premium Treatments</span>
-          <h1 className="font-heading text-4xl sm:text-5xl font-extrabold text-slate-900 leading-tight">
+          <h1 className="font-heading text-4xl sm:text-5xl font-extrabold text-brand-darkGreen leading-tight">
             Our Pest Management Services
           </h1>
           <p className="text-slate-500 text-sm leading-relaxed">
@@ -64,7 +64,7 @@ export default function Services() {
           
           {/* Sticky Left Sidebar Navigation */}
           <aside className="hidden lg:block lg:col-span-3 sticky top-28 bg-white border border-slate-200/60 rounded-2xl p-4 shadow-sm max-h-[75vh] overflow-y-auto">
-            <h3 className="font-heading font-bold text-slate-900 text-sm uppercase tracking-wider mb-4 px-2">
+            <h3 className="font-heading font-bold text-brand-darkGreen text-sm uppercase tracking-wider mb-4 px-2">
               All Services
             </h3>
             <nav className="flex flex-col gap-1">
@@ -122,7 +122,7 @@ export default function Services() {
                     
                     {/* Overview */}
                     <div className="space-y-3">
-                      <h3 className="font-heading font-bold text-lg text-slate-900 border-b border-slate-100 pb-2">
+                      <h3 className="font-heading font-bold text-lg text-brand-darkGreen border-b border-slate-100 pb-2">
                         Service Overview
                       </h3>
                       <p className="text-slate-600 text-sm leading-relaxed">
@@ -134,7 +134,7 @@ export default function Services() {
                     <div className="grid grid-cols-1 md:grid-cols-2 gap-8">
                       {/* Benefits */}
                       <div className="space-y-4">
-                        <h4 className="font-heading font-bold text-base text-slate-900 flex items-center gap-2">
+                        <h4 className="font-heading font-bold text-base text-brand-darkGreen flex items-center gap-2">
                           <Check className="w-5 h-5 text-brand-600" />
                           <span>Key Benefits</span>
                         </h4>
@@ -150,7 +150,7 @@ export default function Services() {
 
                       {/* Treatment Process */}
                       <div className="space-y-4">
-                        <h4 className="font-heading font-bold text-base text-slate-900 flex items-center gap-2">
+                        <h4 className="font-heading font-bold text-base text-brand-darkGreen flex items-center gap-2">
                           <ShieldAlert className="w-5 h-5 text-brand-600" />
                           <span>Treatment Process</span>
                         </h4>
@@ -170,14 +170,14 @@ export default function Services() {
                     {/* Service specific FAQs */}
                     {service.faqs && service.faqs.length > 0 && (
                       <div className="space-y-4 pt-4 border-t border-slate-100">
-                        <h4 className="font-heading font-bold text-base text-slate-900 flex items-center gap-2 mb-3">
+                        <h4 className="font-heading font-bold text-base text-brand-darkGreen flex items-center gap-2 mb-3">
                           <HelpCircle className="w-5 h-5 text-brand-600" />
                           <span>FAQs for {service.title}</span>
                         </h4>
                         <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
                           {service.faqs.map((faq, fIdx) => (
                             <div key={fIdx} className="bg-slate-50 rounded-xl p-4 border border-slate-200/40 space-y-2">
-                              <h5 className="font-heading font-bold text-xs sm:text-sm text-slate-900">
+                              <h5 className="font-heading font-bold text-xs sm:text-sm text-brand-darkGreen">
                                 {faq.question}
                               </h5>
                               <p className="text-slate-500 text-xs leading-relaxed">
@@ -191,13 +191,13 @@ export default function Services() {
 
                     {/* Action buttons */}
                     <div className="pt-6 border-t border-slate-100 flex flex-col sm:flex-row items-center gap-3">
-                      <a
-                        href={`tel:${COMPANY_INFO.phone}`}
-                        className="btn-primary w-full sm:w-auto px-6 py-3 rounded-full text-center text-xs font-semibold flex items-center justify-center gap-2 shadow-sm"
+                      <button
+                        onClick={() => window.dispatchEvent(new CustomEvent('open-call-modal'))}
+                        className="btn-primary w-full sm:w-auto px-6 py-3 rounded-full text-center text-xs font-semibold flex items-center justify-center gap-2 shadow-sm focus:outline-none cursor-pointer"
                       >
                         <Phone className="w-4 h-4" />
-                        <span>Call Now</span>
-                      </a>
+                        <span>Call Helpline</span>
+                      </button>
                       <a
                         href={`https://wa.me/919642180800?text=Hello%20Butterfly%20Pest%20Control,%20I%20have%20an%20inquiry%20regarding%20${encodeURIComponent(service.title)}.`}
                         target="_blank"

@@ -25,16 +25,19 @@ export const COMPANY_INFO = {
   name: "Butterfly Pest Control Services Pvt Ltd",
   tagline: "Serving Hyderabad with Silent Wings, Powerful Results.",
   phone: "+91 9642180800",
+  phoneSecondary: "+91 7671080105",
+  phoneDisplay: "+91 9642180800 / +91 7671080105",
   whatsapp: "+91 9642180800",
   whatsappLink: "https://wa.me/919642180800?text=Hello%20Butterfly%20Pest%20Control,%20I%20need%20a%20pest%20control%20service.",
-  email: "butterfly.pcs2024@gmail.com",
+  email: "butterflypcs.hyd@gmail.com",
   website: "www.butterflypestcontrol.com",
+  instagram: "https://www.instagram.com/butterfly_pest_control?igsh=MWxqeTc2OWkyZ2Nrdw==",
   address: {
-    line1: "#8-3-228/1280/450, Flat No.104",
-    line2: "Opposite Hanuman Temple, Jawahar Nagar",
-    line3: "Yousufguda, Hyderabad",
-    line4: "Telangana - 500045",
-    full: "#8-3-228/1280/450, Flat No.104, Opposite Hanuman Temple, Jawahar Nagar, Yousufguda, Hyderabad, Telangana - 500045"
+    line1: "Flat No. 301",
+    line2: "MIG-214, Phase-II, HUDA Colony",
+    line3: "Serilingampally, Hyderabad",
+    line4: "Telangana - 500019",
+    full: "Flat No. 301, MIG-214, Phase-II, HUDA Colony, Serilingampally, Hyderabad, Telangana - 500019"
   },
   workingHours: "Monday - Sunday: 8:00 AM - 8:00 PM"
 };
@@ -409,16 +412,55 @@ export const SERVICES: Service[] = [
 ];
 
 export const SERVICE_AREAS = [
-  "Hyderabad",
-  "Secunderabad",
-  "Yousufguda",
-  "Madhapur",
-  "Hitech City",
+  "Serilingampally",
   "Gachibowli",
+  "Hitech City",
+  "Madhapur",
   "Kondapur",
+  "Miyapur",
+  "Chandanagar",
+  "Lingampally",
+  "Hafeezpet",
   "Kukatpally",
+  "KPHB",
+  "Moosapet",
+  "Ameerpet",
+  "SR Nagar",
+  "Yousufguda",
   "Jubilee Hills",
-  "Banjara Hills"
+  "Banjara Hills",
+  "Film Nagar",
+  "Manikonda",
+  "Narsingi",
+  "Kokapet",
+  "Financial District",
+  "Nanakramguda",
+  "Tellapur",
+  "Nallagandla",
+  "Begumpet",
+  "Secunderabad",
+  "Himayat Nagar",
+  "Abids",
+  "Dilsukhnagar",
+  "LB Nagar",
+  "Uppal",
+  "Tarnaka",
+  "Malkajgiri",
+  "ECIL",
+  "Kompally",
+  "Alwal",
+  "Bowenpally",
+  "Shamshabad",
+  "Attapur",
+  "Mehdipatnam",
+  "Tolichowki",
+  "Shaikpet",
+  "Bachupally",
+  "Pragathi Nagar",
+  "Beeramguda",
+  "Patancheru",
+  "BHEL",
+  "Hyderabad and surrounding areas"
 ];
 
 export const TESTIMONIALS = [
@@ -494,14 +536,14 @@ export const PROCESS_STEPS = [
 export const TEAM_MEMBERS: TeamMember[] = [
   {
     name: "Karthik Kumar Gandikota",
-    role: "Proprietor",
-    image: "https://images.unsplash.com/photo-1560250097-0b93528c311a?auto=format&fit=crop&w=400&h=400&q=80",
-    description: "Leading Butterfly Pest Control with a commitment to delivering reliable, safe, and effective pest management solutions. Focused on customer satisfaction, service excellence, and maintaining hygienic environments across residential and commercial properties."
+    role: "Co-Proprietor",
+    image: "/team/karthik.jpg",
+    description: "Co-Proprietor of Butterfly Pest Control, committed to delivering reliable, safe, and premium pest management solutions. Focuses on setting service excellence standards, building customer trust, and ensuring pest-free environments for residential and commercial clients."
   },
   {
     name: "Hemanth Kumar Gandikota",
-    role: "Manager",
-    image: "https://images.unsplash.com/photo-1519085360753-af0119f7cbe7?auto=format&fit=crop&w=400&h=400&q=80",
-    description: "Managing day-to-day operations and ensuring high-quality service delivery across Hyderabad. Dedicated to maintaining operational efficiency, customer support, and professional pest control standards."
+    role: "Co-Proprietor",
+    image: "/team/hemanth.jpg",
+    description: "Co-Proprietor of Butterfly Pest Control, managing operational efficiency and service execution across Hyderabad. Dedicated to maintaining high-quality pest control standards, customer relations, and ensuring professional service delivery."
   }
 ];

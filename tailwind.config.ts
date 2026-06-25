@@ -22,6 +22,7 @@ const config: Config = {
           700: "#047857", // emerald-700
           800: "#065f46", // emerald-800
           900: "#064e3b", // emerald-900 (Deep Forest Green)
+          darkGreen: "#0B6B2E",
         },
         accent: {
           light: "#fefcbf", // yellow-100 (gold accents)

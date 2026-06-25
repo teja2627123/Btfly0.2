@@ -1,7 +1,9 @@
+"use client";
+
 import React from "react";
 import Link from "next/link";
 import Image from "next/image";
-import { Mail, Phone, MapPin, Clock, MessageSquare } from "lucide-react";
+import { Mail, Phone, MapPin, Clock, MessageSquare, ShieldCheck } from "lucide-react";
 import { COMPANY_INFO } from "@/lib/data";
 
 export default function Footer() {
@@ -34,7 +36,13 @@ export default function Footer() {
             <p className="text-slate-400 text-sm leading-relaxed pt-2">
               Serving Hyderabad with Silent Wings, Powerful Results. Safe, eco-friendly, and highly effective pest control solutions for home and business.
             </p>
-            <div className="flex items-center gap-3 pt-2">
+            <div className="pt-2">
+              <span className="inline-flex items-center gap-2 bg-slate-800/80 border border-slate-700/60 px-3 py-2 rounded-xl text-brand-400 text-[11px] font-bold shadow-sm">
+                <ShieldCheck className="w-4 h-4 text-brand-400 shrink-0" />
+                <span className="text-slate-200">Government Approved & Licensed Pest Control Company</span>
+              </span>
+            </div>
+            <div className="flex items-center gap-3 pt-3">
               <a
                 href={COMPANY_INFO.whatsappLink}
                 target="_blank"
@@ -44,19 +52,43 @@ export default function Footer() {
               >
                 <MessageSquare className="w-5 h-5" />
               </a>
-              <a
-                href={`tel:${COMPANY_INFO.phone}`}
-                className="w-10 h-10 rounded-full bg-slate-800 hover:bg-brand-600 hover:text-white flex items-center justify-center transition-colors duration-200"
+              <button
+                onClick={() => window.dispatchEvent(new CustomEvent('open-call-modal'))}
+                className="w-10 h-10 rounded-full bg-slate-800 hover:bg-brand-600 hover:text-white flex items-center justify-center transition-colors duration-200 focus:outline-none"
                 aria-label="Phone"
               >
                 <Phone className="w-5 h-5" />
-              </a>
+              </button>
               <a
                 href={`mailto:${COMPANY_INFO.email}`}
                 className="w-10 h-10 rounded-full bg-slate-800 hover:bg-brand-600 hover:text-white flex items-center justify-center transition-colors duration-200"
                 aria-label="Email"
               >
                 <Mail className="w-5 h-5" />
+              </a>
+              <a
+                href={COMPANY_INFO.instagram}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="w-10 h-10 rounded-full bg-slate-800 hover:bg-pink-600 hover:text-white flex items-center justify-center transition-colors duration-200"
+                aria-label="Instagram"
+              >
+                <svg
+                  xmlns="http://www.w3.org/2000/svg"
+                  width="20"
+                  height="20"
+                  viewBox="0 0 24 24"
+                  fill="none"
+                  stroke="currentColor"
+                  strokeWidth="2"
+                  strokeLinecap="round"
+                  strokeLinejoin="round"
+                  className="w-5 h-5"
+                >
+                  <rect width="20" height="20" x="2" y="2" rx="5" ry="5" />
+                  <path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z" />
+                  <line x1="17.5" x2="17.51" y1="6.5" y2="6.5" />
+                </svg>
               </a>
             </div>
           </div>
@@ -101,11 +133,22 @@ export default function Footer() {
               Contact Info
             </h3>
             <ul className="space-y-4 text-sm text-slate-400">
-              <li className="flex gap-3">
-                <Phone className="w-5 h-5 text-brand-400 shrink-0" />
-                <a href={`tel:${COMPANY_INFO.phone}`} className="hover:text-white transition-colors">
-                  {COMPANY_INFO.phone}
-                </a>
+              <li className="flex gap-3 items-start">
+                <Phone className="w-5 h-5 text-brand-400 shrink-0 mt-0.5" />
+                <div className="flex flex-col text-left">
+                  <button
+                    onClick={() => window.dispatchEvent(new CustomEvent('open-call-modal'))}
+                    className="hover:text-white text-left transition-colors font-semibold focus:outline-none"
+                  >
+                    {COMPANY_INFO.phone} (Primary)
+                  </button>
+                  <button
+                    onClick={() => window.dispatchEvent(new CustomEvent('open-call-modal'))}
+                    className="hover:text-white text-left transition-colors font-semibold focus:outline-none"
+                  >
+                    {COMPANY_INFO.phoneSecondary} (Secondary)
+                  </button>
+                </div>
               </li>
               <li className="flex gap-3">
                 <Mail className="w-5 h-5 text-brand-400 shrink-0" />
@@ -138,7 +181,7 @@ export default function Footer() {
               Providing top-rated pest management solutions throughout key locations in Hyderabad:
             </p>
             <div className="flex flex-wrap gap-2">
-              {["Yousufguda", "Madhapur", "Hitech City", "Gachibowli", "Kondapur", "Jubilee Hills", "Banjara Hills"].map((area) => (
+              {["Serilingampally", "Gachibowli", "Hitech City", "Madhapur", "Kondapur", "Kukatpally", "Jubilee Hills", "Banjara Hills", "Miyapur"].map((area) => (
                 <Link
                   key={area}
                   href="/service-areas"

@@ -3,8 +3,8 @@
 import React from "react";
 import Image from "next/image";
 import Link from "next/link";
-import { Target, Eye, Quote, ArrowRight, Award, Heart } from "lucide-react";
-import { TEAM_MEMBERS, COMPANY_INFO } from "@/lib/data";
+import { Target, Eye, Quote, ArrowRight, Award, Heart, ShieldCheck } from "lucide-react";
+import { TEAM_MEMBERS } from "@/lib/data";
 import AnimatedSection from "@/components/UI/AnimatedSection";
 
 export default function About() {
@@ -13,11 +13,15 @@ export default function About() {
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         
         {/* Header Hero Title */}
-        <div className="text-center max-w-3xl mx-auto mb-16 space-y-4">
+        <div className="text-center max-w-3xl mx-auto mb-16 space-y-4 flex flex-col items-center">
           <span className="text-xs font-bold text-brand-600 uppercase tracking-widest block">About Our Firm</span>
-          <h1 className="font-heading text-4xl sm:text-5xl font-extrabold text-slate-900 leading-tight">
+          <h1 className="font-heading text-4xl sm:text-5xl font-extrabold text-brand-darkGreen leading-tight">
             About Butterfly Pest Control
           </h1>
+          <div className="inline-flex items-center gap-2 bg-emerald-50 border border-emerald-200/50 px-4 py-2 rounded-full text-brand-darkGreen text-xs font-bold shadow-sm my-1">
+            <ShieldCheck className="w-4 h-4 text-brand-darkGreen shrink-0" />
+            <span>Government Approved & Licensed Pest Control Company</span>
+          </div>
           <p className="text-slate-500 text-sm leading-relaxed">
             Delivering safe, eco-friendly, and highly effective pest management services across Hyderabad.
           </p>
@@ -41,7 +45,7 @@ export default function About() {
 
             {/* Intro Text Column */}
             <div className="lg:col-span-7 space-y-6">
-              <h2 className="font-heading text-2xl sm:text-3xl font-bold text-slate-900">
+              <h2 className="font-heading text-2xl sm:text-3xl font-bold text-brand-darkGreen">
                 Professional Pest Management With A Personal Commitment
               </h2>
               <p className="text-slate-600 leading-relaxed text-sm sm:text-base">
@@ -56,7 +60,7 @@ export default function About() {
                     <Award className="w-5 h-5" />
                   </div>
                   <div>
-                    <h4 className="font-bold text-sm text-slate-900">Expert Exterminators</h4>
+                    <h4 className="font-bold text-sm text-brand-darkGreen">Expert Exterminators</h4>
                     <p className="text-xs text-slate-400">Certified technicians</p>
                   </div>
                 </div>
@@ -65,7 +69,7 @@ export default function About() {
                     <Heart className="w-5 h-5" />
                   </div>
                   <div>
-                    <h4 className="font-bold text-sm text-slate-900">Eco-Friendly</h4>
+                    <h4 className="font-bold text-sm text-brand-darkGreen">Eco-Friendly</h4>
                     <p className="text-xs text-slate-400">Low toxicity chemicals</p>
                   </div>
                 </div>
@@ -86,7 +90,7 @@ export default function About() {
                 <Target className="w-8 h-8 text-brand-500 mr-2 mb-2" />
               </div>
               <div className="space-y-4 max-w-lg">
-                <h3 className="font-heading font-bold text-2xl text-slate-900">Our Mission</h3>
+                <h3 className="font-heading font-bold text-2xl text-brand-darkGreen">Our Mission</h3>
                 <p className="text-slate-600 text-sm sm:text-base leading-relaxed">
                   Our mission is to deliver safe, reliable, eco-friendly, and effective pest control services that create cleaner, healthier, and pest-free environments for our clients. We strive to provide peace of mind by employing scientific pest management methods that pose zero hazards to families, pets, and workplace personnel.
                 </p>
@@ -102,7 +106,7 @@ export default function About() {
                 <Eye className="w-8 h-8 text-emerald-600 mr-2 mb-2" />
               </div>
               <div className="space-y-4 max-w-lg">
-                <h3 className="font-heading font-bold text-2xl text-slate-900">Our Vision</h3>
+                <h3 className="font-heading font-bold text-2xl text-brand-darkGreen">Our Vision</h3>
                 <p className="text-slate-600 text-sm sm:text-base leading-relaxed">
                   To be recognized as Hyderabad&apos;s most trusted, eco-friendly, and result-oriented pest management partner. We aspire to set the standard for operational integrity, service quality, and biological safety, helping homes and businesses flourish in pest-free environments.
                 </p>
@@ -115,7 +119,7 @@ export default function About() {
         <section className="mb-20">
           <div className="text-center max-w-2xl mx-auto mb-16 space-y-3">
             <span className="text-xs font-bold text-brand-600 uppercase tracking-widest block">Executive Team</span>
-            <h2 className="font-heading text-3xl font-bold text-slate-900">Meet Our Leadership</h2>
+            <h2 className="font-heading text-3xl font-bold text-brand-darkGreen">Meet Our Leadership</h2>
             <p className="text-slate-500 text-sm">
               The core professionals driving quality standards and customer support.
             </p>
@@ -126,21 +130,26 @@ export default function About() {
               <AnimatedSection
                 key={idx}
                 delay={idx * 0.1}
-                className="bg-white rounded-2xl border border-slate-200/60 shadow-md p-6 flex flex-col items-center text-center group hover:border-brand-300 transition-colors"
+                className="bg-white rounded-3xl border border-slate-200/60 shadow-md hover:shadow-xl p-8 flex flex-col items-center text-center group hover:border-brand-400 transition-all duration-300 relative overflow-hidden"
               >
-                <div className="relative w-32 h-32 rounded-full overflow-hidden border-2 border-brand-500 mb-6 bg-brand-50">
+                {/* Visual Accent Top Bar */}
+                <div className="absolute top-0 left-0 right-0 h-2 bg-gradient-to-r from-brand-400 to-emerald-600" />
+                
+                <div className="relative w-36 h-36 rounded-full overflow-hidden border-4 border-white ring-4 ring-brand-100 mb-6 bg-brand-50 shadow-inner group-hover:ring-brand-200 transition-all duration-300">
                   <Image
                     src={member.image}
                     alt={member.name}
                     fill
-                    className="object-cover group-hover:scale-105 transition-transform duration-300"
+                    className="object-cover group-hover:scale-110 transition-transform duration-500"
                   />
                 </div>
-                <h3 className="font-heading font-bold text-xl text-slate-900 mb-1">{member.name}</h3>
-                <span className="text-xs text-brand-600 uppercase tracking-wider font-semibold mb-4 block">
+                <h3 className="font-heading font-bold text-2xl text-brand-darkGreen mb-1.5 transition-colors">
+                  {member.name}
+                </h3>
+                <span className="text-xs text-brand-600 uppercase tracking-widest font-bold mb-4 bg-brand-50 border border-brand-200/50 px-3.5 py-1 rounded-full">
                   {member.role}
                 </span>
-                <p className="text-slate-500 text-sm leading-relaxed">
+                <p className="text-slate-500 text-sm leading-relaxed font-normal">
                   {member.description}
                 </p>
               </AnimatedSection>
@@ -168,7 +177,7 @@ export default function About() {
 
         {/* CTA to Booking */}
         <AnimatedSection className="text-center bg-brand-50 border border-brand-200/60 rounded-2xl p-8 md:p-12 max-w-4xl mx-auto">
-          <h3 className="font-heading text-2xl font-bold text-slate-900 mb-3">Ready to Secure Your Space?</h3>
+          <h3 className="font-heading text-2xl font-bold text-brand-darkGreen mb-3">Ready to Secure Your Space?</h3>
           <p className="text-slate-600 text-sm max-w-xl mx-auto mb-6">
             Contact Butterfly Pest Control today. Schedule a free site visit and get a professional, custom chemical barrier or gel bait plan tailored for your premises.
           </p>
@@ -177,9 +186,12 @@ export default function About() {
               <span>Book Free Inspection</span>
               <ArrowRight className="w-4 h-4" />
             </Link>
-            <a href={`tel:${COMPANY_INFO.phone}`} className="btn-outline bg-white px-8 py-3.5 rounded-full font-bold text-sm">
-              Call Now: {COMPANY_INFO.phone}
-            </a>
+            <button
+              onClick={() => window.dispatchEvent(new CustomEvent('open-call-modal'))}
+              className="btn-outline bg-white px-8 py-3.5 rounded-full font-bold text-sm focus:outline-none cursor-pointer"
+            >
+              Call Helpline
+            </button>
           </div>
         </AnimatedSection>
 

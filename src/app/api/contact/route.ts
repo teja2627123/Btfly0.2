@@ -17,7 +17,7 @@ export async function POST(request: Request) {
     // Configure Nodemailer transporter using Gmail SMTP credentials from env
     const host = process.env.SMTP_HOST || "smtp.gmail.com";
     const port = parseInt(process.env.SMTP_PORT || "587");
-    const user = process.env.SMTP_USER || "butterfly.pcs2024@gmail.com";
+    const user = process.env.SMTP_USER || "butterflypcs.hyd@gmail.com";
     const pass = process.env.SMTP_PASS;
 
     if (!pass) {
@@ -103,10 +103,10 @@ export async function POST(request: Request) {
       </div>
     `;
 
-    // Send email to butterfly.pcs2024@gmail.com
+    // Send email to butterflypcs.hyd@gmail.com
     await transporter.sendMail({
       from: `"${fullName}" <${user}>`, // Must send from the authenticated Gmail address to pass SMTP validation
-      to: "butterfly.pcs2024@gmail.com",
+      to: "butterflypcs.hyd@gmail.com",
       replyTo: email, // Set Reply-To to the client's email so the business can hit Reply
       subject: "New Website Inquiry - Butterfly Pest Control",
       text: `

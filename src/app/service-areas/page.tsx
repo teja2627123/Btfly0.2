@@ -14,7 +14,7 @@ export default function ServiceAreas() {
         {/* Page Title */}
         <div className="text-center max-w-3xl mx-auto mb-16 space-y-4">
           <span className="text-xs font-bold text-brand-600 uppercase tracking-widest block">Operational Areas</span>
-          <h1 className="font-heading text-4xl sm:text-5xl font-extrabold text-slate-900 leading-tight">
+          <h1 className="font-heading text-4xl sm:text-5xl font-extrabold text-brand-darkGreen leading-tight">
             Service Areas in Hyderabad
           </h1>
           <p className="text-slate-500 text-sm leading-relaxed">
@@ -30,11 +30,11 @@ export default function ServiceAreas() {
                 <Clock className="w-3.5 h-3.5" />
                 <span>24-Hour Fast Turnaround</span>
               </span>
-              <h2 className="font-heading text-2xl sm:text-3xl font-bold text-slate-900 leading-tight">
+              <h2 className="font-heading text-2xl sm:text-3xl font-bold text-brand-darkGreen leading-tight">
                 Prompt Service Delivery Where You Need It
               </h2>
               <p className="text-slate-600 leading-relaxed text-sm">
-                Pest threats can occur suddenly, risking health and assets. To serve you better, our teams are stationed locally, ensuring quick response times within Yousufguda, Madhapur, Hitech City, and neighboring sectors.
+                Pest threats can occur suddenly, risking health and assets. To serve you better, our teams are stationed locally, ensuring quick response times within Serilingampally, Madhapur, Hitech City, and neighboring sectors.
               </p>
               <ul className="space-y-3">
                 {[
@@ -53,18 +53,18 @@ export default function ServiceAreas() {
 
             {/* Quick Actions Panel */}
             <div className="bg-slate-50 border border-slate-200/50 rounded-2xl p-6 md:p-8 space-y-6">
-              <h3 className="font-heading font-bold text-slate-900 text-lg">Need Immediate Assistance?</h3>
+              <h3 className="font-heading font-bold text-brand-darkGreen text-lg">Need Immediate Assistance?</h3>
               <p className="text-slate-500 text-xs leading-relaxed">
                 Connect with our local service manager right now to secure the earliest appointment slot in your area.
               </p>
               <div className="space-y-3">
-                <a
-                  href={`tel:${COMPANY_INFO.phone}`}
-                  className="btn-primary w-full py-3.5 px-6 rounded-xl font-bold flex items-center justify-center gap-2 text-sm"
+                <button
+                  onClick={() => window.dispatchEvent(new CustomEvent('open-call-modal'))}
+                  className="btn-primary w-full py-3.5 px-6 rounded-xl font-bold flex items-center justify-center gap-2 text-sm focus:outline-none cursor-pointer"
                 >
                   <Phone className="w-4 h-4" />
-                  <span>Call {COMPANY_INFO.phone}</span>
-                </a>
+                  <span>Call Helpline</span>
+                </button>
                 <a
                   href={COMPANY_INFO.whatsappLink}
                   target="_blank"
@@ -82,7 +82,7 @@ export default function ServiceAreas() {
         {/* Detailed local areas grid */}
         <section className="mb-20">
           <div className="text-center max-w-2xl mx-auto mb-12">
-            <h3 className="font-heading text-xl font-bold text-slate-900">Locality Coverage Details</h3>
+            <h3 className="font-heading text-xl font-bold text-brand-darkGreen">Locality Coverage Details</h3>
             <p className="text-slate-500 text-xs mt-1">
               Select list of major regions covered by our active inspection networks:
             </p>
@@ -98,7 +98,7 @@ export default function ServiceAreas() {
                 <div className="w-10 h-10 rounded-full bg-brand-50 flex items-center justify-center text-brand-600 mb-3 group-hover:scale-110 transition-transform">
                   <MapPin className="w-5 h-5" />
                 </div>
-                <h4 className="font-heading font-bold text-sm text-slate-800 group-hover:text-brand-600 transition-colors">
+                <h4 className="font-heading font-bold text-sm text-slate-800 group-hover:text-brand-darkGreen transition-colors">
                   {area}
                 </h4>
                 <p className="text-[10px] text-slate-400 mt-1 uppercase tracking-wider font-semibold">Active Coverage</p>

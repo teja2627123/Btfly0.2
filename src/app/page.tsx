@@ -78,10 +78,20 @@ export default function Home() {
                 initial={{ opacity: 0, y: 25 }}
                 animate={{ opacity: 1, y: 0 }}
                 transition={{ duration: 0.6, delay: 0.1 }}
-                className="font-heading text-4xl sm:text-5xl lg:text-6xl font-extrabold text-slate-900 tracking-tight leading-none"
+                className="font-heading text-4xl sm:text-5xl lg:text-6xl font-extrabold text-brand-darkGreen tracking-tight leading-none"
               >
                 Serving Hyderabad with <span className="text-gradient">Silent Wings</span>, Powerful Results.
               </motion.h1>
+
+              <motion.div
+                initial={{ opacity: 0, y: 15 }}
+                animate={{ opacity: 1, y: 0 }}
+                transition={{ duration: 0.6, delay: 0.15 }}
+                className="inline-flex items-center gap-2 bg-emerald-50 border border-emerald-200/50 px-4 py-2 rounded-full text-brand-darkGreen text-xs sm:text-sm font-bold shadow-sm"
+              >
+                <ShieldCheck className="w-4 h-4 sm:w-5 h-5 text-brand-darkGreen shrink-0" />
+                <span>Government Approved & Licensed Pest Control Company</span>
+              </motion.div>
 
               <motion.p
                 initial={{ opacity: 0, y: 20 }}
@@ -107,13 +117,13 @@ export default function Home() {
                   <span>Book Free Inspection</span>
                 </Link>
 
-                <a
-                  href={`tel:${COMPANY_INFO.phone}`}
-                  className="w-full sm:w-auto bg-white hover:bg-slate-50 border border-slate-200 text-slate-800 font-bold px-8 py-4 rounded-full flex items-center justify-center gap-2 transition-all shadow-sm"
+                <button
+                  onClick={() => window.dispatchEvent(new CustomEvent('open-call-modal'))}
+                  className="w-full sm:w-auto bg-white hover:bg-slate-50 border border-slate-200 text-slate-800 font-bold px-8 py-4 rounded-full flex items-center justify-center gap-2 transition-all shadow-sm focus:outline-none cursor-pointer"
                 >
                   <Phone className="w-4 h-4 text-brand-500" />
-                  <span>Call {COMPANY_INFO.phone}</span>
-                </a>
+                  <span>Call Now</span>
+                </button>
 
                 <a
                   href={COMPANY_INFO.whatsappLink}
@@ -199,7 +209,7 @@ export default function Home() {
             <AnimatedSection direction="left" className="space-y-6">
               <div className="space-y-2">
                 <span className="text-xs font-bold text-brand-600 uppercase tracking-widest block">About Our Company</span>
-                <h2 className="font-heading text-3xl sm:text-4xl font-bold text-slate-900">
+                <h2 className="font-heading text-3xl sm:text-4xl font-bold text-brand-darkGreen">
                   Complete Pest Solutions With Safe, Silent Efficiency
                 </h2>
               </div>
@@ -225,7 +235,7 @@ export default function Home() {
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           <div className="text-center max-w-3xl mx-auto mb-16 space-y-3">
             <span className="text-xs font-bold text-brand-600 uppercase tracking-widest block">Our Standards</span>
-            <h2 className="font-heading text-3xl sm:text-4xl font-bold text-slate-900">Why Choose Butterfly Pest Control?</h2>
+            <h2 className="font-heading text-3xl sm:text-4xl font-bold text-brand-darkGreen">Why Choose Butterfly Pest Control?</h2>
             <p className="text-slate-500 text-sm">
               We stand apart through our commitment to environment safety, prompt delivery, and long-term results.
             </p>
@@ -278,7 +288,7 @@ export default function Home() {
                   {feature.icon}
                 </div>
                 <div className="space-y-1">
-                  <h3 className="font-heading font-bold text-lg text-slate-900">{feature.title}</h3>
+                  <h3 className="font-heading font-bold text-lg text-brand-darkGreen">{feature.title}</h3>
                   <p className="text-slate-500 text-sm leading-relaxed">{feature.desc}</p>
                 </div>
               </AnimatedSection>
@@ -293,7 +303,7 @@ export default function Home() {
           <div className="flex flex-col md:flex-row items-start md:items-end justify-between mb-12 gap-4">
             <div className="space-y-3">
               <span className="text-xs font-bold text-brand-600 uppercase tracking-widest block">Extermination & Defense</span>
-              <h2 className="font-heading text-3xl sm:text-4xl font-bold text-slate-900">Our Professional Services</h2>
+              <h2 className="font-heading text-3xl sm:text-4xl font-bold text-brand-darkGreen">Our Professional Services</h2>
               <p className="text-slate-500 text-sm max-w-xl">
                 We handle a broad range of residential and commercial pest threats with targeted, effective treatments.
               </p>
@@ -325,7 +335,7 @@ export default function Home() {
                 </div>
                 <div className="p-6 flex-1 flex flex-col justify-between">
                   <div className="space-y-3">
-                    <h3 className="font-heading font-bold text-xl text-slate-900 group-hover:text-brand-600 transition-colors">
+                    <h3 className="font-heading font-bold text-xl text-brand-darkGreen group-hover:text-brand-600 transition-colors">
                       {service.title}
                     </h3>
                     <p className="text-slate-600 text-sm line-clamp-3 leading-relaxed">
@@ -389,7 +399,7 @@ export default function Home() {
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           <div className="text-center max-w-3xl mx-auto mb-16 space-y-3">
             <span className="text-xs font-bold text-brand-600 uppercase tracking-widest block">Reviews</span>
-            <h2 className="font-heading text-3xl sm:text-4xl font-bold text-slate-900">What Our Clients Say</h2>
+            <h2 className="font-heading text-3xl sm:text-4xl font-bold text-brand-darkGreen">What Our Clients Say</h2>
             <p className="text-slate-500 text-sm">
               Read verified testimonials from commercial managers and residential homeowners in Hyderabad.
             </p>
@@ -428,7 +438,7 @@ export default function Home() {
         <div className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8">
           <div className="text-center mb-16 space-y-3">
             <span className="text-xs font-bold text-brand-600 uppercase tracking-widest block">Common Inquiries</span>
-            <h2 className="font-heading text-3xl sm:text-4xl font-bold text-slate-900">Frequently Asked Questions</h2>
+            <h2 className="font-heading text-3xl sm:text-4xl font-bold text-brand-darkGreen">Frequently Asked Questions</h2>
             <p className="text-slate-500 text-sm">
               Got questions? We have compiled responses to typical concerns regarding safe pest treatments.
             </p>
@@ -475,7 +485,7 @@ export default function Home() {
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
           <div className="max-w-3xl mx-auto mb-12 space-y-3">
             <span className="text-xs font-bold text-brand-600 uppercase tracking-widest block">Coverage Regions</span>
-            <h2 className="font-heading text-3xl sm:text-4xl font-bold text-slate-900">Serving Hyderabad & Secunderabad</h2>
+            <h2 className="font-heading text-3xl sm:text-4xl font-bold text-brand-darkGreen">Serving Hyderabad & Secunderabad</h2>
             <p className="text-slate-500 text-sm">
               We provide rapid response inspection services in all key operational zones across the Twin Cities.
             </p>
@@ -507,7 +517,7 @@ export default function Home() {
             {/* Info block */}
             <div className="lg:col-span-5 space-y-6 text-center lg:text-left">
               <span className="text-xs font-bold text-brand-600 uppercase tracking-widest block">Get in Touch</span>
-              <h2 className="font-heading text-3xl sm:text-4xl font-bold text-slate-900 leading-tight">
+              <h2 className="font-heading text-3xl sm:text-4xl font-bold text-brand-darkGreen leading-tight">
                 Schedule Your Free Property Inspection Today
               </h2>
               <p className="text-slate-600 leading-relaxed">
@@ -520,9 +530,12 @@ export default function Home() {
                   </div>
                   <div>
                     <p className="text-[10px] text-slate-400 uppercase tracking-wider font-semibold">Immediate Helpline</p>
-                    <a href={`tel:${COMPANY_INFO.phone}`} className="font-heading font-bold text-slate-900 hover:text-brand-600 transition-colors">
-                      {COMPANY_INFO.phone}
-                    </a>
+                    <button
+                      onClick={() => window.dispatchEvent(new CustomEvent('open-call-modal'))}
+                      className="font-heading font-bold text-brand-darkGreen hover:text-brand-600 transition-colors text-left focus:outline-none"
+                    >
+                      {COMPANY_INFO.phone} / {COMPANY_INFO.phoneSecondary}
+                    </button>
                   </div>
                 </div>
                 <div className="flex items-center gap-3 justify-center lg:justify-start">

@@ -9,13 +9,13 @@ export default function MobileStickyCTA() {
   return (
     <div className="fixed bottom-0 left-0 right-0 z-40 bg-white/95 backdrop-blur-md border-t border-slate-200/80 px-3 py-3 md:hidden flex items-center gap-2 shadow-[0_-4px_12px_rgba(0,0,0,0.05)]">
       {/* Call Button */}
-      <a
-        href={`tel:${COMPANY_INFO.phone}`}
-        className="flex-1 flex flex-col items-center justify-center gap-0.5 bg-slate-100 hover:bg-slate-200 text-slate-800 py-2.5 px-1 rounded-xl text-xs font-semibold transition-colors"
+      <button
+        onClick={() => window.dispatchEvent(new CustomEvent('open-call-modal'))}
+        className="flex-1 flex flex-col items-center justify-center gap-0.5 bg-slate-100 hover:bg-slate-200 text-slate-800 py-2.5 px-1 rounded-xl text-xs font-semibold transition-colors focus:outline-none"
       >
         <Phone className="w-4 h-4 text-brand-600" />
         <span>Call Now</span>
-      </a>
+      </button>
 
       {/* WhatsApp Button */}
       <a
